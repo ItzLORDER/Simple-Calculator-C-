@@ -21,6 +21,11 @@
 #define ID_BUTTON_SUBTRACT		202
 #define ID_BUTTON_MULTIPLY		203
 #define ID_BUTTON_DIVIDE		204
+#define ID_BUTTON_BRACKET_1		205
+#define ID_BUTTON_BRACKET_2		206
+#define ID_BUTTON_COS			207
+#define ID_BUTTON_SIN			208
+#define ID_BUTTON_TAN			209
 
 #define ID_BUTTON_RESULT		300
 
@@ -59,6 +64,11 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
 		CreateWindow(L"BUTTON", L"-", WS_CHILD | WS_VISIBLE, 160, 140, 25, 25, hwnd, (HMENU)ID_BUTTON_SUBTRACT, NULL, NULL);
 		CreateWindow(L"BUTTON", L"*", WS_CHILD | WS_VISIBLE, 190, 140, 25, 25, hwnd, (HMENU)ID_BUTTON_MULTIPLY, NULL, NULL);
 		CreateWindow(L"BUTTON", L"/", WS_CHILD | WS_VISIBLE, 220, 140, 25, 25, hwnd, (HMENU)ID_BUTTON_DIVIDE, NULL, NULL);
+		CreateWindow(L"BUTTON", L"(", WS_CHILD | WS_VISIBLE, 100, 110, 25, 25, hwnd, (HMENU)ID_BUTTON_BRACKET_1, NULL, NULL);
+		CreateWindow(L"BUTTON", L")", WS_CHILD | WS_VISIBLE, 130, 110, 25, 25, hwnd, (HMENU)ID_BUTTON_BRACKET_2, NULL, NULL);
+		CreateWindow(L"BUTTON", L"sin", WS_CHILD | WS_VISIBLE, 160, 110, 50, 25, hwnd, (HMENU)ID_BUTTON_SIN, NULL, NULL);
+		CreateWindow(L"BUTTON", L"cos", WS_CHILD | WS_VISIBLE, 220, 110, 50, 25, hwnd, (HMENU)ID_BUTTON_COS, NULL, NULL);
+		CreateWindow(L"BUTTON", L"tan", WS_CHILD | WS_VISIBLE, 280, 110, 50, 25, hwnd, (HMENU)ID_BUTTON_TAN, NULL, NULL);
 
 		CreateWindow(L"BUTTON", L"C", WS_CHILD | WS_VISIBLE, 120, 50, 25, 25, hwnd, (HMENU)ID_BUTTON_CLEAR, NULL, NULL);
 
@@ -92,7 +102,29 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
 		case ID_BUTTON_SUBTRACT: display_buffer[len] = L'-'; break;
 		case ID_BUTTON_DIVIDE: display_buffer[len] = L'/'; break;
 		case ID_BUTTON_MULTIPLY: display_buffer[len] = L'*'; break;
-
+		case ID_BUTTON_BRACKET_1: display_buffer[len] = L'('; break;
+		case ID_BUTTON_BRACKET_2: display_buffer[len] = L')'; break;
+		case ID_BUTTON_SIN:
+			display_buffer[len] = L's';
+			display_buffer[len + 1] = L'i';
+			display_buffer[len + 2] = L'n';
+			display_buffer[len + 3] = L'\0';
+			len += 3;
+			break;
+		case ID_BUTTON_COS:
+			display_buffer[len] = L'c';
+			display_buffer[len + 1] = L'o';
+			display_buffer[len + 2] = L's';
+			display_buffer[len + 3] = L'\0';
+			len += 3;
+			break;
+		case ID_BUTTON_TAN:
+			display_buffer[len] = L't';
+			display_buffer[len + 1] = L'a';
+			display_buffer[len + 2] = L'n';
+			display_buffer[len + 3] = L'\0';
+			len += 3;
+			break;
 
 		case ID_BUTTON_RESULT:
 		{
@@ -179,7 +211,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 		wc.lpszClassName,
 		window_name,
 		WS_OVERLAPPEDWINDOW,
-		CW_USEDEFAULT, CW_USEDEFAULT, 300, 300,
+		CW_USEDEFAULT, CW_USEDEFAULT, 400, 300,
 		NULL, NULL, hInstance, NULL
 	);
 
